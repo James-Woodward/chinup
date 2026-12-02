@@ -1,7 +1,7 @@
-# Anti-Sloucher
+# ChinUp
 
-[![CI](https://github.com/James-Woodward/anti-sloucher/actions/workflows/ci.yml/badge.svg)](https://github.com/James-Woodward/anti-sloucher/actions/workflows/ci.yml)
-[![Live demo](https://img.shields.io/badge/demo-live-4f46e5)](https://James-Woodward.github.io/anti-sloucher/)
+[![CI](https://github.com/James-Woodward/chinup/actions/workflows/ci.yml/badge.svg)](https://github.com/James-Woodward/chinup/actions/workflows/ci.yml)
+[![Live demo](https://img.shields.io/badge/demo-live-4f46e5)](https://James-Woodward.github.io/chinup/)
 
 > A webcam posture coach that **learns how you sit** and nudges you the moment a slouch sticks.
 > Runs entirely in your browser. Your video never leaves your device.
@@ -10,12 +10,12 @@
 
 ![Screenshot](docs/screenshot.png)
 
-**[Try it live →](https://James-Woodward.github.io/anti-sloucher/)** (needs a webcam; Chrome or Edge recommended)
+**[Try it live →](https://James-Woodward.github.io/chinup/)** (needs a webcam; Chrome, Edge or Safari)
 
 ## Why
 
 Hours at a desk slowly pull your head forward and your shoulders down. You don't notice until
-your neck hurts. Anti-Sloucher watches through any webcam and tells you, clearly and only when it
+your neck hurts. ChinUp watches through any webcam and tells you, clearly and only when it
 matters, to sit back up.
 
 ## Features

@@ -1,10 +1,10 @@
-# Anti-Sloucher: design
+# ChinUp: design
 
 ## Why
 
 People who sit at a computer for hours slowly slide into bad posture: head forward, shoulders
 rounded, sinking into the chair. It hurts the neck, shoulders and back, and you rarely notice it
-while it happens. Anti-Sloucher watches through any webcam and nudges you the moment a slouch
+while it happens. ChinUp watches through any webcam and nudges you the moment a slouch
 _sticks_, so you correct it before it becomes pain.
 
 ## Goals

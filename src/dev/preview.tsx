@@ -82,7 +82,7 @@ function Preview() {
     <div className="app">
       <header className="app__header">
         <span className="logo">⌇</span>
-        <h1>Anti-Sloucher</h1>
+        <h1>ChinUp</h1>
         <span className="privacy-pill">UI preview</span>
       </header>
       {params.get('panel') === 'settings' ? (

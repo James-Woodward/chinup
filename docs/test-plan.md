@@ -82,7 +82,7 @@ Log → Copy log**, take a screenshot, and note it under [Findings](#findings).
 - [ ] **The app open in two tabs**: the second says the camera is busy, or both work.
 - [ ] **Edge**: works.
 - [ ] **Firefox**: works (may run on the CPU and be slower).
-- [x] **Safari (macOS 12)**: camera starts.
+- [x] **Safari (macOS 12)**: camera starts; pose dots show (after the page-canvas fix).
 - [ ] ★ **Safari, app in a background tab**: alerts still arrive (Safari has no frame-grab fallback for hidden tabs).
 - [ ] **A friend calibrates and uses it**: works for them too ("works for anyone").
 
@@ -98,3 +98,4 @@ Log → Copy log**, take a screenshot, and note it under [Findings](#findings).
 <!-- Date · case · what happened · log/screenshot -->
 
 - 2026-12-02 · MacBook Pro, macOS 12.7.6, Chrome · "No camera found" (NotFoundError: Requested device not found). Photo Booth and Safari see the camera, so Chrome itself gets no camera from macOS (permission or Chrome build), not an app bug. Workaround: Safari.
+- 2026-12-02 · Same Mac, Safari 17 · Camera worked but "Start calibration" looked dead: pose detection failed on every frame (TypeError: undefined is not an object (evaluating 'GLctx.activeTexture')), because MediaPipe's OffscreenCanvas gets no WebGL context there. Fixed in ff67261 (page canvas on Safari); dots now show.

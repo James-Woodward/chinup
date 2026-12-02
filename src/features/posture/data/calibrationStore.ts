@@ -50,6 +50,8 @@ function isCalibration(value: unknown): value is Calibration {
 /**
  * Bump the key when the calibration format or metric meanings change.
  * v2: keeps the calibration recordings and correction clips, so feedback can re-learn.
+ * The prefix is the app's first name (Anti-Sloucher), kept so saved calibrations survive the
+ * rename to ChinUp.
  */
 export function createLocalCalibrationStore(
   key = 'anti-sloucher:calibration:v2',

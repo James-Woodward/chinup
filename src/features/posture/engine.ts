@@ -578,7 +578,7 @@ export class PostureEngine {
     const detail = e instanceof Error ? `${e.name}: ${e.message}` : String(e);
     if (this.frameErrors === 1) {
       this.log(`Frame error: ${detail}`);
-      console.error('Anti-Sloucher frame error', e);
+      console.error('ChinUp frame error', e);
     }
     if (this.frameErrors === PostureEngine.FRAME_ERRORS_BEFORE_PROBLEM) {
       this.log(`Frames keep failing (${this.frameErrors} in a row).`);

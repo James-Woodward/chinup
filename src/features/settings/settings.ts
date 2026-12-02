@@ -56,6 +56,7 @@ export function sanitizeSettings(raw: unknown): Settings {
   };
 }
 
+// Prefix from the app's first name (Anti-Sloucher), kept so saved settings survive the rename.
 const KEY = 'anti-sloucher:settings:v1';
 
 export function loadSettings(storage: Storage = window.localStorage): Settings {

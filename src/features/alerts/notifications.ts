@@ -13,7 +13,7 @@ export function notify(title: string, body: string) {
   if (notificationState() !== 'granted') return;
   const options: NotificationOptions & { renotify?: boolean } = {
     body,
-    tag: 'anti-sloucher',
+    tag: 'chinup',
     renotify: true,
   };
   const n = new Notification(title, options);

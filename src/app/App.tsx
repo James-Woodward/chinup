@@ -105,7 +105,7 @@ export function App() {
         <span className="logo" aria-hidden="true">
           ⌇
         </span>
-        <h1>Anti-Sloucher</h1>
+        <h1>ChinUp</h1>
         <span
           className="privacy-pill"
           title="Everything runs in your browser. No video or images are uploaded."
