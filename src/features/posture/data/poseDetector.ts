@@ -33,6 +33,33 @@ const HAND_MODEL_URL = `${MODELS}/hand_landmarker/hand_landmarker/float16/1/hand
 
 type Delegate = 'GPU' | 'CPU';
 
+/** Safari, not Chrome/Edge/Firefox (which also mention "Safari" in their user agent). */
+export const isSafari = (userAgent: string) =>
+  userAgent.includes('Safari') && !/Chrome|Chromium|CriOS|Edg|FxiOS|Android/.test(userAgent);
+
+/** Whether an OffscreenCanvas can actually get a WebGL2 context here (not just exist). */
+function offscreenWebGl2Works(): boolean {
+  if (typeof OffscreenCanvas === 'undefined') return false;
+  try {
+    const gl = new OffscreenCanvas(1, 1).getContext('webgl2');
+    gl?.getExtension('WEBGL_lose_context')?.loseContext(); // free it, it was only a test
+    return gl !== null;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Where MediaPipe draws each frame before running the model. Left alone, it uses an
+ * OffscreenCanvas on Safari 17+. On Safari 17 under macOS 12 that canvas never gets a WebGL
+ * context and every frame fails ("GLctx.activeTexture" of undefined), so on Safari, or anywhere
+ * an OffscreenCanvas can't get WebGL2, we hand it a regular page canvas instead: the path
+ * MediaPipe itself takes on Safari 16 and older.
+ */
+export function chooseGraphicsCanvas(userAgent: string, offscreenWorks: boolean) {
+  return isSafari(userAgent) || !offscreenWorks ? 'page' : 'offscreen';
+}
+
 /** Creates a MediaPipe task on the GPU, falling back to the CPU. */
 async function withFallback<T>(
   create: (delegate: Delegate) => Promise<T>,
@@ -61,12 +88,17 @@ export async function createMediaPipeDetector(
 ): Promise<PoseDetector> {
   // The WASM runtime is copied into /public by scripts/copy-mediapipe-wasm.mjs.
   const fileset = await FilesetResolver.forVisionTasks(`${import.meta.env.BASE_URL}mediapipe-wasm`);
+  const graphics = chooseGraphicsCanvas(navigator.userAgent, offscreenWebGl2Works());
+  onWarning(`Graphics: ${graphics === 'page' ? 'page canvas' : 'OffscreenCanvas'}`);
+  // Each task (and each GPU/CPU attempt) needs its own canvas: a context can't be shared.
+  const canvas = () => (graphics === 'page' ? document.createElement('canvas') : undefined);
 
   const [pose, hands] = await Promise.all([
     withFallback(
       (delegate) =>
         PoseLandmarker.createFromOptions(fileset, {
           baseOptions: { modelAssetPath: poseModelUrl(model), delegate },
+          canvas: canvas(),
           runningMode: 'VIDEO',
           numPoses: 1,
           // Lower than MediaPipe's defaults so tracking holds on in dim light.
@@ -82,6 +114,7 @@ export async function createMediaPipeDetector(
       (delegate) =>
         HandLandmarker.createFromOptions(fileset, {
           baseOptions: { modelAssetPath: HAND_MODEL_URL, delegate },
+          canvas: canvas(),
           runningMode: 'VIDEO',
           numHands: 2,
         }),
