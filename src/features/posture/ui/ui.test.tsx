@@ -26,6 +26,7 @@ const snapshot = (patch: Partial<EngineSnapshot> = {}): EngineSnapshot => ({
   },
   calibrationStep: null,
   calibrationNote: null,
+  detectionProblem: null,
   framing: {
     head: true,
     shoulders: true,

@@ -149,6 +149,11 @@ export function App() {
           <canvas ref={canvasRef} />
           {phase === 'starting' && <div className="stage__loading">Loading pose model…</div>}
           {showGuide && <FramingBadges framing={snapshot.framing} headOnly={choices.headOnly} />}
+          {snapshot.detectionProblem && (
+            <p className="stage__problem" role="alert">
+              {snapshot.detectionProblem}
+            </p>
+          )}
         </div>
 
         {showGuide ? (

@@ -25,6 +25,9 @@ const base: EngineSnapshot = {
   calibration: null,
   calibrationStep: null,
   calibrationNote: null,
+  detectionProblem: query().get('problem')
+    ? 'Pose detection isn’t working in this browser, so nothing can be measured. Try Chrome or Edge, or send this message to the developer. (TypeError: sample error)'
+    : null,
   framing: { head: true, shoulders: true, hips: false, handNearFace: false, shouldersAtEdge: true },
   view: 'front',
   latest: {},
@@ -37,6 +40,10 @@ const base: EngineSnapshot = {
   feedbackNote: null,
   log: [],
 };
+
+function query() {
+  return new URLSearchParams(location.search);
+}
 
 const STEPS: { key: CalibrationStepKey; waiting: boolean }[] = [
   { key: 'prepGood', waiting: true },
@@ -99,8 +106,13 @@ function Preview() {
         </main>
       ) : (
         <main className="layout layout--guide">
-          <div className="stage">
+          <div className="stage" style={{ aspectRatio: '4 / 3' }}>
             <FramingBadges framing={snapshot.framing} headOnly={choices.headOnly} />
+            {snapshot.detectionProblem && (
+              <p className="stage__problem" role="alert">
+                {snapshot.detectionProblem}
+              </p>
+            )}
           </div>
           <CalibrationGuide
             snapshot={snapshot}

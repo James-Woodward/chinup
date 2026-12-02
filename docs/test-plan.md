@@ -82,6 +82,8 @@ Log → Copy log**, take a screenshot, and note it under [Findings](#findings).
 - [ ] **The app open in two tabs**: the second says the camera is busy, or both work.
 - [ ] **Edge**: works.
 - [ ] **Firefox**: works (may run on the CPU and be slower).
+- [x] **Safari (macOS 12)**: camera starts.
+- [ ] ★ **Safari, app in a background tab**: alerts still arrive (Safari has no frame-grab fallback for hidden tabs).
 - [ ] **A friend calibrates and uses it**: works for them too ("works for anyone").
 
 ## 8. Teaching it
@@ -94,3 +96,5 @@ Log → Copy log**, take a screenshot, and note it under [Findings](#findings).
 ## Findings
 
 <!-- Date · case · what happened · log/screenshot -->
+
+- 2026-12-02 · MacBook Pro, macOS 12.7.6, Chrome · "No camera found" (NotFoundError: Requested device not found). Photo Booth and Safari see the camera, so Chrome itself gets no camera from macOS (permission or Chrome build), not an app bug. Workaround: Safari.

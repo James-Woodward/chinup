@@ -61,6 +61,11 @@ export interface EngineSnapshot {
   } | null;
   /** Why the last calibration attempt failed, or a warning about a weak one. */
   calibrationNote: string | null;
+  /**
+   * Set when pose detection fails on every frame (e.g. a browser the model can't run in), so
+   * the user sees why nothing happens instead of a silently stuck screen.
+   */
+  detectionProblem: string | null;
   framing: Framing;
   view: View;
   latest: Metrics;
@@ -177,6 +182,8 @@ export class PostureEngine {
   private canvas: HTMLCanvasElement | null = null;
   private ticker: Worker | null = null;
   private busy = false;
+  /** Frames in a row where detection threw. */
+  private frameErrors = 0;
   private calibrationRun: {
     progress: CalibrationProgress;
     samples: CalibrationSamples;
@@ -203,6 +210,7 @@ export class PostureEngine {
       calibration: deps.store.load(),
       calibrationStep: null,
       calibrationNote: null,
+      detectionProblem: null,
       framing: EMPTY_FRAMING,
       view: 'unknown',
       latest: {},
@@ -302,6 +310,8 @@ export class PostureEngine {
     this.camera = null;
     this.landmarkFilter.reset();
     this.recent = [];
+    this.frameErrors = 0;
+    if (this.snapshot.detectionProblem) this.update({ detectionProblem: null });
   }
 
   openGuide() {
@@ -332,10 +342,21 @@ export class PostureEngine {
       lastKey: viewProgress(progress, this.now()).step.key,
       headOnly,
     };
-    this.update({ phase: 'calibrating', calibrationNote: null });
+    // Show the first step now, not on the next processed frame: if frames fail, the user
+    // must still see that calibration started.
+    this.update({
+      phase: 'calibrating',
+      calibrationNote: null,
+      calibrationStep: this.stepView(progress),
+    });
     this.log(
       `Calibration started (${mode === 'auto' ? 'automatic' : 'step by step'}${headOnly ? ', head only' : ''}).`,
     );
+  }
+
+  private stepView(progress: CalibrationProgress): EngineSnapshot['calibrationStep'] {
+    const { step: s, remainingMs, totalRemainingMs } = viewProgress(progress, this.now());
+    return { key: s.key, mode: progress.mode, remainingMs, totalRemainingMs };
   }
 
   /** Step-by-step calibration: the user is ready, start the next recording. */
@@ -343,6 +364,7 @@ export class PostureEngine {
     const run = this.calibrationRun;
     if (!run) return;
     run.progress = pressNext(run.progress, this.now());
+    this.update({ calibrationStep: this.stepView(run.progress) });
     run.lastKey = viewProgress(run.progress, this.now()).step.key; // the user moved on: no chime
   }
 
@@ -459,8 +481,9 @@ export class PostureEngine {
   private async tick() {
     if (!this.camera || !this.detector || this.busy || this.camera.video.readyState < 2) return;
     this.busy = true;
-    const frame = await this.camera.frame();
+    let frame: Awaited<ReturnType<Camera['frame']>> | null = null;
     try {
+      frame = await this.camera.frame();
       const now = this.now();
       const brightness = this.deps.measureBrightness(frame.source);
       const raw = this.detector.detect(frame.source, now);
@@ -474,6 +497,11 @@ export class PostureEngine {
 
       this.countFrame(now);
       const patch: Partial<EngineSnapshot> = { brightness };
+      if (this.frameErrors > 0) {
+        this.log(`Frames working again after ${this.frameErrors} failed.`);
+        this.frameErrors = 0;
+        patch.detectionProblem = null;
+      }
       if (computed)
         Object.assign(patch, {
           framing: computed.framing,
@@ -535,10 +563,28 @@ export class PostureEngine {
         this.snapshot = { ...this.snapshot, ...patch }; // no re-render while hidden
       }
     } catch (e) {
-      this.log(`Frame error: ${String(e)}`);
+      this.frameFailed(e);
     } finally {
-      frame.release();
+      frame?.release();
       this.busy = false;
+    }
+  }
+
+  /** About 2 seconds of failures in a row: tell the user, rather than look stuck. */
+  private static readonly FRAME_ERRORS_BEFORE_PROBLEM = 20;
+
+  private frameFailed(e: unknown) {
+    this.frameErrors++;
+    const detail = e instanceof Error ? `${e.name}: ${e.message}` : String(e);
+    if (this.frameErrors === 1) {
+      this.log(`Frame error: ${detail}`);
+      console.error('Anti-Sloucher frame error', e);
+    }
+    if (this.frameErrors === PostureEngine.FRAME_ERRORS_BEFORE_PROBLEM) {
+      this.log(`Frames keep failing (${this.frameErrors} in a row).`);
+      this.update({
+        detectionProblem: `Pose detection isn’t working in this browser, so nothing can be measured. Try Chrome or Edge, or send this message to the developer. (${detail})`,
+      });
     }
   }
 
