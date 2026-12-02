@@ -152,16 +152,20 @@ const EMPTY_FRAMING: Framing = {
   shouldersAtEdge: false,
 };
 
-/** Why the camera couldn't start, in words the user can act on. */
+/**
+ * Why the camera couldn't start, in words the user can act on, followed by the browser's own
+ * error so a bug report says exactly what happened.
+ */
 export function startError(e: unknown): string {
   const name = e instanceof DOMException ? e.name : '';
+  const detail = ` (${e instanceof Error ? `${e.name}: ${e.message}` : String(e)})`;
   if (name === 'NotAllowedError')
-    return 'Camera access was blocked. Allow the camera in your browser’s address bar, then try again.';
+    return `Camera access was blocked. Allow the camera in your browser’s address bar (on a Mac, also under Privacy → Camera in System Settings or System Preferences), then try again.${detail}`;
   if (name === 'NotReadableError' || name === 'AbortError')
-    return 'The camera is busy. Close other apps using it (Zoom, Teams, another tab), then try again.';
-  if (name === 'NotFoundError' || name === 'OverconstrainedError')
-    return 'No camera found. Plug one in or open the laptop lid, then try again.';
-  return `Couldn’t start: ${String(e)}`;
+    return `The camera is busy. Close other apps using it (Zoom, Teams, another tab), then try again.${detail}`;
+  if (name === 'NotFoundError')
+    return `No camera found. Plug one in, or open the laptop lid (a closed lid turns off the built-in camera, even with an external screen), then try again.${detail}`;
+  return `Couldn’t start${detail}`;
 }
 
 export class PostureEngine {
@@ -261,6 +265,7 @@ export class PostureEngine {
       });
       this.startTicker();
     } catch (e) {
+      this.log(`Start failed: ${e instanceof Error ? `${e.name}: ${e.message}` : String(e)}`);
       this.update({ phase: 'error', error: startError(e) });
     }
   }

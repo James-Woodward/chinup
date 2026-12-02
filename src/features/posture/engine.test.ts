@@ -28,8 +28,14 @@ describe('startError', () => {
   it('turns camera errors into something the user can act on', () => {
     expect(startError(new DOMException('', 'NotAllowedError'))).toMatch(/blocked/);
     expect(startError(new DOMException('', 'NotReadableError'))).toMatch(/busy/);
-    expect(startError(new DOMException('', 'NotFoundError'))).toMatch(/No camera found/);
-    expect(startError(new Error('boom'))).toBe('Couldn’t start: Error: boom');
+    expect(startError(new DOMException('Requested device not found', 'NotFoundError'))).toMatch(
+      /^No camera found\..*\(NotFoundError: Requested device not found\)$/,
+    );
+    // Not the same problem as a missing camera: say what the browser said.
+    expect(startError(new DOMException('width', 'OverconstrainedError'))).toBe(
+      'Couldn’t start (OverconstrainedError: width)',
+    );
+    expect(startError(new Error('boom'))).toBe('Couldn’t start (Error: boom)');
   });
 });
 
