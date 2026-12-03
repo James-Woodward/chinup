@@ -23,6 +23,7 @@ import {
   openCamera,
 } from '../features/posture';
 import { SettingsPanel } from '../features/settings/SettingsPanel';
+import { Footer } from './Footer';
 import { loadSettings, saveSettings, type Settings } from '../features/settings/settings';
 
 /** Read by the alert callback, which runs outside React (from the detection loop). */
@@ -211,9 +212,7 @@ export function App() {
         )}
       </main>
 
-      <footer className="app__footer">
-        Not medical advice. If you have ongoing pain, talk to a professional.
-      </footer>
+      <Footer />
     </div>
   );
 }

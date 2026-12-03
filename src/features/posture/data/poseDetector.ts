@@ -26,7 +26,8 @@ export interface PoseDetector {
 
 export type PoseModel = 'lite' | 'full';
 
-const MODELS = 'https://storage.googleapis.com/mediapipe-models';
+/** Where the model files come from. The privacy policy names this host (see legal.test.tsx). */
+export const MODELS = 'https://storage.googleapis.com/mediapipe-models';
 const poseModelUrl = (model: PoseModel) =>
   `${MODELS}/pose_landmarker/pose_landmarker_${model}/float16/1/pose_landmarker_${model}.task`;
 const HAND_MODEL_URL = `${MODELS}/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task`;

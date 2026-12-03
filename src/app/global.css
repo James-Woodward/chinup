@@ -145,6 +145,14 @@ h2 {
   text-align: center;
 }
 
+.app__footer p {
+  margin: 0 0 0.25rem;
+}
+
+.app__footer a {
+  color: inherit;
+}
+
 /* ---------- welcome ---------- */
 .welcome {
   max-width: 36rem;

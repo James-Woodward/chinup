@@ -1,0 +1,48 @@
+/* Impressum and Datenschutz pages. Theme variables come from app/global.css. */
+.legal {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3rem;
+}
+
+.legal h1 {
+  margin: 0.5rem 0 0.25rem;
+  line-height: 1.2;
+}
+
+.legal__en {
+  display: block;
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.legal h2 {
+  margin: 1.75rem 0 0.4rem;
+  font-size: 1.1rem;
+}
+
+.legal address {
+  font-style: normal;
+}
+
+.legal a {
+  color: var(--accent);
+}
+
+.legal code {
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+}
+
+.legal__updated,
+.legal__more {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.legal__more {
+  margin-top: 2.5rem;
+  border-top: 1px solid var(--border);
+  padding-top: 1rem;
+}
