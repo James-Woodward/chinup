@@ -24,3 +24,9 @@ GitHub Pages.
   survive tab throttling, and the page must stay open (installable as a PWA later).
 - The pose model (~5 MB) is fetched from Google's model CDN on first use. Self-hosting it is a
   small follow-up if fully offline use is needed.
+
+## Update (December 2026)
+
+Hosting moved from GitHub Pages to Cloudflare Pages at getchinup.com: a short address to share,
+and no monthly bandwidth limit. The old GitHub Pages address now only forwards there. The
+decision itself, processing everything on the device, is unchanged.

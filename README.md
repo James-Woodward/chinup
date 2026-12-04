@@ -1,7 +1,7 @@
 # ChinUp
 
 [![CI](https://github.com/James-Woodward/chinup/actions/workflows/ci.yml/badge.svg)](https://github.com/James-Woodward/chinup/actions/workflows/ci.yml)
-[![Live demo](https://img.shields.io/badge/demo-live-4f46e5)](https://James-Woodward.github.io/chinup/)
+[![Live demo](https://img.shields.io/badge/demo-live-4f46e5)](https://getchinup.com)
 
 > A webcam posture coach that **learns how you sit** and nudges you the moment a slouch sticks.
 > Runs entirely in your browser. Your video never leaves your device.
@@ -10,7 +10,7 @@
 
 ![Screenshot](docs/screenshot.png)
 
-**[Try it live →](https://James-Woodward.github.io/chinup/)** (needs a webcam; Chrome, Edge or Safari)
+**[Try it live →](https://getchinup.com)** (needs a webcam; Chrome, Edge or Safari)
 
 ## Why
 
@@ -57,7 +57,7 @@ Details: [docs/design.md](docs/design.md) · [ADR 0002](docs/adr/0002-learned-pe
 ## Tech
 
 TypeScript (strict) · React 19 · Vite · MediaPipe Tasks Vision · Web Workers · Web Audio ·
-Notifications API · Vitest + Testing Library · oxlint · Prettier · GitHub Actions · GitHub Pages
+Notifications API · Vitest + Testing Library · oxlint · Prettier · GitHub Actions · Cloudflare Pages
 
 ## Architecture
 

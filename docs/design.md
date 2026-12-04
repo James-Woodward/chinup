@@ -15,7 +15,7 @@ _sticks_, so you correct it before it becomes pain.
 - **Clear alerts**: chime + OS notification, every time a slouch is held.
 - **Private by design**: all processing on-device in the browser. No video, image or landmark
   ever leaves the machine. No server, no account.
-- **Free to host**: static site on GitHub Pages.
+- **Free to host**: static site on Cloudflare Pages (moved from GitHub Pages in December 2026).
 
 ## Non-goals (for v1)
 

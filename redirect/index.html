@@ -1,0 +1,21 @@
+<!doctype html>
+<!--
+  ChinUp moved to https://getchinup.com. GitHub Pages now serves only this page, as index.html
+  and as 404.html, so every old link (for example /chinup/impressum.html) lands on the same path
+  at the new address.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>ChinUp has moved to getchinup.com</title>
+    <link rel="canonical" href="https://getchinup.com/" />
+    <meta http-equiv="refresh" content="0; url=https://getchinup.com/" />
+    <script>
+      const path = location.pathname.replace(/^\/chinup/, '') || '/';
+      location.replace('https://getchinup.com' + path + location.search + location.hash);
+    </script>
+  </head>
+  <body>
+    <p>ChinUp has moved to <a href="https://getchinup.com/">getchinup.com</a>.</p>
+  </body>
+</html>
