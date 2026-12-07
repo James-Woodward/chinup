@@ -24,6 +24,7 @@ import {
 } from '../features/posture';
 import { SettingsPanel } from '../features/settings/SettingsPanel';
 import { Footer } from './Footer';
+import { LogoMark, Wordmark } from './Logo';
 import { tipsHref } from './tips';
 import { loadSettings, saveSettings, type Settings } from '../features/settings/settings';
 
@@ -104,10 +105,10 @@ export function App() {
   return (
     <div className="app">
       <header className="app__header">
-        <span className="logo" aria-hidden="true">
-          ⌇
-        </span>
-        <h1>ChinUp</h1>
+        <LogoMark />
+        <h1>
+          <Wordmark />
+        </h1>
         <span
           className="privacy-pill"
           title="Everything runs in your browser. No video or images are uploaded."
