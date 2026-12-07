@@ -2,6 +2,8 @@ import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import home from '../../index.html?raw';
 import favicon from '../../public/favicon.svg?raw';
+import datenschutz from '../../datenschutz.html?raw';
+import impressum from '../../impressum.html?raw';
 import tips from '../../tips.html?raw';
 import { LogoMark, Wordmark } from './Logo';
 import { LOGO_SVG } from './logoShapes';
@@ -36,5 +38,15 @@ describe('logo', () => {
     ['tips', tips],
   ])('%s page has the phone home-screen icon', (_, html) => {
     expect(html).toContain('<link rel="apple-touch-icon" href="/apple-touch-icon.png" />');
+  });
+
+  // Browsers keep tab icons for hours; bump ?v= whenever the mark changes.
+  it.each([
+    ['home', home],
+    ['tips', tips],
+    ['impressum', impressum],
+    ['datenschutz', datenschutz],
+  ])('%s page links the current tab icon', (_, html) => {
+    expect(html).toContain('<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />');
   });
 });
