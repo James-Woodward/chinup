@@ -6,12 +6,14 @@ interface Props {
   onFeedback: (kind: FeedbackKind) => void;
   /** Forget every correction (after the user confirms). */
   onReset: () => void;
+  /** Help page for wrong alerts; opens in a new tab so monitoring continues. */
+  helpHref?: string;
 }
 
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
 /** "Teach as you go": each click saves a labelled example and the thresholds are re-learned. */
-export function FeedbackBar({ snapshot, onFeedback, onReset }: Props) {
+export function FeedbackBar({ snapshot, onFeedback, onReset, helpHref }: Props) {
   if (snapshot.phase !== 'monitoring') return null;
   const { status } = snapshot.monitor;
   const corrections = snapshot.calibration?.corrections ?? [];
@@ -50,6 +52,13 @@ export function FeedbackBar({ snapshot, onFeedback, onReset }: Props) {
         </div>
       ) : (
         <p className="hint">{hint}</p>
+      )}
+      {helpHref && (
+        <p className="feedback__help">
+          <a href={helpHref} target="_blank" rel="noopener">
+            Alerts not right? See tips
+          </a>
+        </p>
       )}
       {taught > 0 && (
         // Only clicks it actually learned from are kept, so this counts lessons, not presses.

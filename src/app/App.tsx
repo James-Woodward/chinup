@@ -24,6 +24,7 @@ import {
 } from '../features/posture';
 import { SettingsPanel } from '../features/settings/SettingsPanel';
 import { Footer } from './Footer';
+import { tipsHref } from './tips';
 import { loadSettings, saveSettings, type Settings } from '../features/settings/settings';
 
 /** Read by the alert callback, which runs outside React (from the detection loop). */
@@ -113,6 +114,9 @@ export function App() {
         >
           🔒 On-device
         </span>
+        <a className="app__tips" href={tipsHref()} target="_blank" rel="noopener">
+          Tips
+        </a>
       </header>
 
       {!live && (
@@ -175,6 +179,7 @@ export function App() {
               snapshot={snapshot}
               onFeedback={(k) => engine.feedback(k)}
               onReset={() => engine.resetCorrections()}
+              helpHref={tipsHref('false-alerts')}
             />
             <SettingsPanel
               settings={settings}

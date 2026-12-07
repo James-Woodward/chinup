@@ -6,6 +6,13 @@ import { MODELS } from '../features/posture/data/poseDetector';
 import { Footer } from './Footer';
 
 describe('Footer', () => {
+  it('links to the Tips page in a new tab, so monitoring continues', () => {
+    render(<Footer />);
+    const tips = screen.getByRole('link', { name: 'Tips' });
+    expect(tips).toHaveAttribute('href', '/tips.html');
+    expect(tips).toHaveAttribute('target', '_blank');
+  });
+
   it('links to the Impressum and the privacy policy', () => {
     render(<Footer />);
     expect(screen.getByRole('link', { name: 'Impressum' })).toHaveAttribute(

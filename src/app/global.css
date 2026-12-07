@@ -138,6 +138,26 @@ h2 {
   color: var(--muted);
 }
 
+.app__tips {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.app__tips:hover {
+  text-decoration: underline;
+}
+
+.feedback__help {
+  margin: 0.5rem 0 0;
+  font-size: 0.85rem;
+}
+
+.feedback__help a {
+  color: var(--accent);
+}
+
 .app__footer {
   margin-top: 2rem;
   color: var(--muted);

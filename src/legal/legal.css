@@ -46,3 +46,21 @@
   border-top: 1px solid var(--border);
   padding-top: 1rem;
 }
+
+/* Tips page: on-screen labels the tips refer to. */
+.tips .ui {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tips__toc {
+  padding-left: 1.2rem;
+}
+
+.tips section {
+  scroll-margin-top: 1rem;
+}
+
+.tips li {
+  margin: 0.35rem 0;
+}

@@ -6,7 +6,7 @@ export default defineConfig({
   build: {
     rolldownOptions: {
       // preview.html is a dev-only page and stays out of the build.
-      input: ['index.html', 'impressum.html', 'datenschutz.html'],
+      input: ['index.html', 'tips.html', 'impressum.html', 'datenschutz.html'],
     },
   },
   test: {

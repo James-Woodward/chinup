@@ -162,6 +162,20 @@ describe('<CalibrationGuide />', () => {
 });
 
 describe('<FeedbackBar />', () => {
+  it('links to help for wrong alerts, in a new tab so monitoring continues', () => {
+    render(
+      <FeedbackBar
+        snapshot={snapshot()}
+        onFeedback={() => {}}
+        onReset={() => {}}
+        helpHref="/tips.html#false-alerts"
+      />,
+    );
+    const link = screen.getByRole('link', { name: 'Alerts not right? See tips' });
+    expect(link).toHaveAttribute('href', '/tips.html#false-alerts');
+    expect(link).toHaveAttribute('target', '_blank');
+  });
+
   it('offers "That was fine" only while alerting', async () => {
     const onFeedback = vi.fn<(kind: FeedbackKind) => void>();
     const { rerender } = render(
